@@ -18,6 +18,8 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/api/recommend", recommendRoute);
+// expose a route to fetch the full list of animes (used by frontend autocomplete/review)
+app.use("/api/animes", allanimesRoute);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
